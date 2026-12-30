@@ -131,7 +131,7 @@ h4 { margin: 0; font-family: var(--sans); font-size: 14px; font-weight: 700; let
 
 /* the board: a clickable map of involvements */
 .board-wrap { margin-bottom: 0; }
-.board { display: block; width: 100%; max-width: 480px; height: auto; margin-inline: auto; overflow: visible; }
+.board { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto; overflow: visible; }
 .board a { cursor: pointer; outline: none; }
 .board .tile { transition: transform 0.18s ease; filter: drop-shadow(0 3px 0 rgba(75, 46, 23, 0.3)); }
 .board a:hover .tile, .board a:focus-visible .tile { transform: translateY(-5px); }
@@ -141,8 +141,16 @@ h4 { margin: 0; font-family: var(--sans); font-size: 14px; font-weight: 700; let
 .t-wheat { fill: var(--wheat); } .t-ore { fill: var(--ore); } .t-brick { fill: var(--brick); }
 .t-wood { fill: var(--forest); } .t-sheep { fill: var(--sheep); } .t-sea { fill: var(--sea); } .t-desert { fill: #E0CB96; }
 .plaque { fill: var(--token); stroke: var(--wood); stroke-width: 1.5; }
-.pl-name { font-family: var(--sans); font-size: 13.5px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
-.pl-sub { font-family: var(--sans); font-size: 10px; font-weight: 500; fill: var(--muted); text-anchor: middle; }
+.pl-name { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.pl-sub { font-family: var(--sans); font-size: 9px; font-weight: 500; fill: var(--muted); text-anchor: middle; }
+.ocean { fill: #8CC3DC; stroke: var(--wood-dark); stroke-width: 9; stroke-linejoin: round; }
+.oceanline { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 3 7; }
+.coast { fill: none; stroke: #E8D6A4; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+.coastline { fill: none; stroke: #B79B62; stroke-width: 31; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: 0; }
+.sandbase polygon { fill: #E8D6A4; stroke: none; }
+.decor .hexfill { fill-opacity: 0.6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ocean { fill: #3F7FA3; } :root:not([data-theme="light"]) .coast { stroke: #8A7650; } :root:not([data-theme="light"]) .sandbase polygon { fill: #8A7650; } }
+:root[data-theme="dark"] .ocean { fill: #3F7FA3; } :root[data-theme="dark"] .coast { stroke: #8A7650; } :root[data-theme="dark"] .sandbase polygon { fill: #8A7650; }
 .road-edge { stroke: var(--wood-dark); stroke-width: 10; stroke-linecap: round; fill: none; }
 .road-fill { stroke-width: 6; stroke-linecap: round; fill: none; }
 .board .anim .road-edge, .board .anim .road-fill { stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -273,7 +281,7 @@ th { font-size: 14px; font-weight: 700; color: var(--muted); border-top: 0; bord
 }
 .entry:last-child { margin-bottom: 0; }
 #inv-nec { --res: var(--wheat); } #inv-cap { --res: var(--ore); } #inv-arc { --res: var(--brick); } #inv-scouts { --res: var(--forest); }
-#inv-dc { --res: var(--sea); } #inv-pyfl { --res: var(--sheep); } #inv-nhs { --res: var(--brick); }
+#inv-jec { --res: var(--wheat); } #inv-dc { --res: var(--sea); } #inv-pyfl { --res: var(--sheep); } #inv-nhs { --res: var(--brick); }
 .entry { scroll-margin-top: 84px; }
 .entry > * { min-width: 0; }
 .entry h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; margin-block: 8px 14px; }
@@ -368,35 +376,39 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
     </div>
 
     <div class="board-wrap">
-      <svg class="board" id="board" viewBox="-180 -178 360 356" role="group" aria-label="Map of my involvements. Each tile links to its details.">
-      <a href="#inv-nec" aria-label="Economics: United States National Economics Team"><g class="tile"><polygon class="hexfill t-wheat" points="0.0,-63.5 55.0,-31.7 55.0,31.7 0.0,63.5 -55.0,31.7 -55.0,-31.8"/><polygon class="hexline" points="0.0,-56.5 48.9,-28.2 48.9,28.2 0.0,56.5 -48.9,28.2 -48.9,-28.3"/><rect class="plaque" x="-49.0" y="-21.0" width="98" height="42" rx="0"/><text class="pl-name" x="0.0" y="-3.0">Economics</text><text class="pl-sub" x="0.0" y="12.0">National team</text></g></a>
-      <a href="#inv-cap" aria-label="Civil Air Patrol: Georgia Wing Cadet Competition Captain"><g class="tile"><polygon class="hexfill t-ore" points="-57.2,-162.5 -2.2,-130.8 -2.2,-67.2 -57.2,-35.5 -112.2,-67.2 -112.2,-130.8"/><polygon class="hexline" points="-57.2,-155.5 -8.2,-127.2 -8.2,-70.8 -57.2,-42.5 -106.1,-70.8 -106.1,-127.2"/><rect class="plaque" x="-106.2" y="-120.0" width="98" height="42" rx="0"/><text class="pl-name" x="-57.2" y="-102.0">CAP</text><text class="pl-sub" x="-57.2" y="-87.0">Civil Air Patrol</text></g></a>
-      <a href="#inv-arc" aria-label="Atlanta Regional Commission: regional planning"><g class="tile"><polygon class="hexfill t-brick" points="57.2,-162.5 112.2,-130.8 112.2,-67.2 57.2,-35.5 2.2,-67.2 2.2,-130.8"/><polygon class="hexline" points="57.2,-155.5 106.1,-127.2 106.1,-70.8 57.2,-42.5 8.2,-70.8 8.2,-127.2"/><rect class="plaque" x="8.2" y="-120.0" width="98" height="42" rx="0"/><text class="pl-name" x="57.2" y="-102.0">ARC</text><text class="pl-sub" x="57.2" y="-87.0">Regional planning</text></g></a>
-      <a href="#inv-scouts" aria-label="Scouting: Eagle Scout and Senior Patrol Leader"><g class="tile"><polygon class="hexfill t-wood" points="114.3,-63.5 169.3,-31.7 169.3,31.7 114.3,63.5 59.3,31.7 59.3,-31.8"/><polygon class="hexline" points="114.3,-56.5 163.2,-28.2 163.2,28.2 114.3,56.5 65.4,28.2 65.4,-28.3"/><rect class="plaque" x="65.3" y="-21.0" width="98" height="42" rx="0"/><text class="pl-name" x="114.3" y="-3.0">Scouting</text><text class="pl-sub" x="114.3" y="12.0">Eagle Scout</text></g></a>
-      <a href="#inv-dc" aria-label="Civic Engagement: Washington Youth Tour and Congressional Youth Advisory Council"><g class="tile"><polygon class="hexfill t-sea" points="57.2,35.5 112.2,67.2 112.2,130.8 57.2,162.5 2.2,130.8 2.2,67.2"/><polygon class="hexline" points="57.2,42.5 106.1,70.8 106.1,127.2 57.2,155.5 8.2,127.2 8.2,70.8"/><rect class="plaque" x="8.2" y="78.0" width="98" height="42" rx="0"/><text class="pl-name" x="57.2" y="96.0">Civic</text><text class="pl-sub" x="57.2" y="111.0">Engagement</text></g></a>
-      <a href="#inv-pyfl" aria-label="Project YouthFinLit: teaching financial literacy"><g class="tile"><polygon class="hexfill t-sheep" points="-57.2,35.5 -2.2,67.2 -2.2,130.8 -57.2,162.5 -112.2,130.8 -112.2,67.2"/><polygon class="hexline" points="-57.2,42.5 -8.2,70.8 -8.2,127.2 -57.2,155.5 -106.1,127.2 -106.1,70.8"/><rect class="plaque" x="-106.2" y="78.0" width="98" height="42" rx="0"/><text class="pl-name" x="-57.2" y="96.0">YouthFinLit</text><text class="pl-sub" x="-57.2" y="111.0">Teaching</text></g></a>
-      <a href="#inv-nhs" aria-label="National Honor Society: school leadership"><g class="tile"><polygon class="hexfill t-brick" points="-114.3,-63.5 -59.3,-31.7 -59.3,31.7 -114.3,63.5 -169.3,31.7 -169.3,-31.8"/><polygon class="hexline" points="-114.3,-56.5 -65.4,-28.2 -65.4,28.2 -114.3,56.5 -163.2,28.2 -163.2,-28.3"/><rect class="plaque" x="-163.3" y="-21.0" width="98" height="42" rx="0"/><text class="pl-name" x="-114.3" y="-3.0">NHS</text><text class="pl-sub" x="-114.3" y="12.0">Honor Society</text></g></a>
+      <svg class="board" id="board" viewBox="-226 -197 452 394" role="group" aria-label="Map of my involvements. Each tile links to its details.">
+      <polygon class="ocean" aria-hidden="true" points="218.0,0.0 109.0,188.8 -109.0,188.8 -218.0,0.0 -109.0,-188.8 109.0,-188.8"/>
+      <polygon class="oceanline" aria-hidden="true" points="204.9,0.0 102.5,177.5 -102.5,177.5 -204.9,0.0 -102.5,-177.5 102.5,-177.5"/>
+      <path class="coast" aria-hidden="true" d="M-57.2,-165.0L0.0,-132.0M-114.3,-132.0L-114.3,-66.0M-114.3,-132.0L-57.2,-165.0M57.2,-165.0L114.3,-132.0M114.3,-132.0L114.3,-66.0M0.0,-132.0L57.2,-165.0M114.3,-66.0L171.5,-33.0M171.5,-33.0L171.5,33.0M114.3,66.0L171.5,33.0M114.3,66.0L114.3,132.0M57.2,165.0L114.3,132.0M-0.0,132.0L57.2,165.0M-57.2,165.0L0.0,132.0M-114.3,132.0L-57.2,165.0M-114.3,66.0L-114.3,132.0M-171.5,33.0L-114.3,66.0M-171.5,-33.0L-171.5,33.0M-171.5,-33.0L-114.3,-66.0"/>
+      <g class="sandbase" aria-hidden="true"><polygon points="0.0,-66.6 57.7,-33.3 57.7,33.3 0.0,66.6 -57.7,33.3 -57.7,-33.3"/><polygon points="-57.2,-165.6 0.5,-132.3 0.5,-65.7 -57.2,-32.4 -114.8,-65.7 -114.8,-132.3"/><polygon points="57.2,-165.6 114.8,-132.3 114.8,-65.7 57.2,-32.4 -0.5,-65.7 -0.5,-132.3"/><polygon points="114.3,-66.6 172.0,-33.3 172.0,33.3 114.3,66.6 56.6,33.3 56.6,-33.3"/><polygon points="57.2,32.4 114.8,65.7 114.8,132.3 57.2,165.6 -0.5,132.3 -0.5,65.7"/><polygon points="-57.2,32.4 0.5,65.7 0.5,132.3 -57.2,165.6 -114.8,132.3 -114.8,65.7"/><polygon points="-114.3,-66.6 -56.6,-33.3 -56.6,33.3 -114.3,66.6 -172.0,33.3 -172.0,-33.3"/></g>
+      <a href="#inv-cap" aria-label="Civil Air Patrol: Georgia Wing Cadet Competition Captain"><g class="tile"><polygon class="hexfill t-ore" points="-57.2,-162.5 -2.2,-130.8 -2.2,-67.2 -57.2,-35.5 -112.2,-67.2 -112.2,-130.8"/><polygon class="hexline" points="-57.2,-155.5 -8.2,-127.2 -8.2,-70.8 -57.2,-42.5 -106.1,-70.8 -106.1,-127.2"/><rect class="plaque" x="-109.2" y="-120.0" width="104" height="42" rx="0"/><text class="pl-name" x="-57.2" y="-102.0">Civil Air Patrol</text><text class="pl-sub" x="-57.2" y="-87.0">Cadet Captain</text></g></a>
+      <a href="#inv-arc" aria-label="Atlanta Regional Commission: regional planning"><g class="tile"><polygon class="hexfill t-brick" points="57.2,-162.5 112.2,-130.8 112.2,-67.2 57.2,-35.5 2.2,-67.2 2.2,-130.8"/><polygon class="hexline" points="57.2,-155.5 106.1,-127.2 106.1,-70.8 57.2,-42.5 8.2,-70.8 8.2,-127.2"/><rect class="plaque" x="5.2" y="-120.0" width="104" height="42" rx="0"/><text class="pl-name" x="57.2" y="-102.0">ARC</text><text class="pl-sub" x="57.2" y="-87.0">Housing Policy Fellow</text></g></a>
+      <a href="#inv-nhs" aria-label="National Honor Society: school leadership"><g class="tile"><polygon class="hexfill t-brick" points="-114.3,-63.5 -59.3,-31.7 -59.3,31.7 -114.3,63.5 -169.3,31.7 -169.3,-31.8"/><polygon class="hexline" points="-114.3,-56.5 -65.4,-28.2 -65.4,28.2 -114.3,56.5 -163.2,28.2 -163.2,-28.3"/><rect class="plaque" x="-166.3" y="-21.0" width="104" height="42" rx="0"/><text class="pl-name" x="-114.3" y="-3.0">NHS President</text><text class="pl-sub" x="-114.3" y="12.0">Council Founder</text></g></a>
+      <a href="#inv-nec" aria-label="Economics: United States National Economics Team, Junior Economics Club and Morgan Stanley Finance Academy leadership"><g class="tile"><polygon class="hexfill t-wheat" points="0.0,-63.5 55.0,-31.7 55.0,31.7 0.0,63.5 -55.0,31.7 -55.0,-31.8"/><polygon class="hexline" points="0.0,-56.5 48.9,-28.2 48.9,28.2 0.0,56.5 -48.9,28.2 -48.9,-28.3"/><rect class="plaque" x="-52.0" y="-21.0" width="104" height="42" rx="0"/><text class="pl-name" x="0.0" y="-3.0">Economics</text><text class="pl-sub" x="0.0" y="12.0">Team &amp; Leadership</text></g></a>
+      <a href="#inv-scouts" aria-label="Scouting: Eagle Scout and Senior Patrol Leader"><g class="tile"><polygon class="hexfill t-wood" points="114.3,-63.5 169.3,-31.7 169.3,31.7 114.3,63.5 59.3,31.7 59.3,-31.8"/><polygon class="hexline" points="114.3,-56.5 163.2,-28.2 163.2,28.2 114.3,56.5 65.4,28.2 65.4,-28.3"/><rect class="plaque" x="62.3" y="-21.0" width="104" height="42" rx="0"/><text class="pl-name" x="114.3" y="-3.0">Scouting</text><text class="pl-sub" x="114.3" y="12.0">SPL &amp; Eagle Scout</text></g></a>
+      <a href="#inv-pyfl" aria-label="Project YouthFinLit: teaching financial literacy"><g class="tile"><polygon class="hexfill t-sheep" points="-57.2,35.5 -2.2,67.2 -2.2,130.8 -57.2,162.5 -112.2,130.8 -112.2,67.2"/><polygon class="hexline" points="-57.2,42.5 -8.2,70.8 -8.2,127.2 -57.2,155.5 -106.1,127.2 -106.1,70.8"/><rect class="plaque" x="-109.2" y="78.0" width="104" height="42" rx="0"/><text class="pl-name" x="-57.2" y="96.0">YouthFinLit</text><text class="pl-sub" x="-57.2" y="111.0">Co-Executive Director</text></g></a>
+      <a href="#inv-dc" aria-label="Civic Engagement: Washington Youth Tour and Congressional Youth Advisory Council"><g class="tile"><polygon class="hexfill t-sea" points="57.2,35.5 112.2,67.2 112.2,130.8 57.2,162.5 2.2,130.8 2.2,67.2"/><polygon class="hexline" points="57.2,42.5 106.1,70.8 106.1,127.2 57.2,155.5 8.2,127.2 8.2,70.8"/><rect class="plaque" x="5.2" y="78.0" width="104" height="42" rx="0"/><text class="pl-name" style="font-size:11px" x="57.2" y="96.0">Civic Engagement</text><text class="pl-sub" x="57.2" y="111.0">Youth Advisory Board</text></g></a>
       <g class="roads" aria-hidden="true">
-      <g style="--i:0"><line class="road-edge" pathLength="1" x1="0.0" y1="-75.0" x2="0.0" y2="-123.0"/><line class="road-fill" pathLength="1" stroke="var(--brick)" x1="0.0" y1="-75.0" x2="0.0" y2="-123.0"/></g>
-      <g style="--i:1"><line class="road-edge" pathLength="1" x1="65.0" y1="-37.5" x2="106.5" y2="-61.5"/><line class="road-fill" pathLength="1" stroke="var(--sea)" x1="65.0" y1="-37.5" x2="106.5" y2="-61.5"/></g>
-      <g style="--i:2"><line class="road-edge" pathLength="1" x1="65.0" y1="37.5" x2="106.5" y2="61.5"/><line class="road-fill" pathLength="1" stroke="var(--brick)" x1="65.0" y1="37.5" x2="106.5" y2="61.5"/></g>
-      <g style="--i:3"><line class="road-edge" pathLength="1" x1="0.0" y1="75.0" x2="0.0" y2="123.0"/><line class="road-fill" pathLength="1" stroke="var(--sea)" x1="0.0" y1="75.0" x2="0.0" y2="123.0"/></g>
-      <g style="--i:4"><line class="road-edge" pathLength="1" x1="-65.0" y1="37.5" x2="-106.5" y2="61.5"/><line class="road-fill" pathLength="1" stroke="var(--brick)" x1="-65.0" y1="37.5" x2="-106.5" y2="61.5"/></g>
-      <g style="--i:5"><line class="road-edge" pathLength="1" x1="-65.0" y1="-37.5" x2="-106.5" y2="-61.5"/><line class="road-fill" pathLength="1" stroke="var(--sea)" x1="-65.0" y1="-37.5" x2="-106.5" y2="-61.5"/></g>
-      <path class="house" fill="var(--brick)" transform="translate(0.0 -66.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
-      <path class="house" fill="var(--sea)" transform="translate(57.2 -33.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
-      <path class="house" fill="var(--brick)" transform="translate(57.2 33.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
-      <path class="house" fill="var(--sea)" transform="translate(0.0 66.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
-      <path class="house" fill="var(--brick)" transform="translate(-57.2 33.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
-      <path class="house" fill="var(--sea)" transform="translate(-57.2 -33.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
+<g style="--i:0"><line class="road-edge" pathLength="1" x1="-49.4" y1="-37.5" x2="-7.8" y2="-61.5"/><line class="road-fill" pathLength="1" stroke="var(--brick)" x1="-49.4" y1="-37.5" x2="-7.8" y2="-61.5"/></g>
+<g style="--i:1"><line class="road-edge" pathLength="1" x1="7.8" y1="-61.5" x2="49.4" y2="-37.5"/><line class="road-fill" pathLength="1" stroke="var(--sea)" x1="7.8" y1="-61.5" x2="49.4" y2="-37.5"/></g>
+<g style="--i:2"><line class="road-edge" pathLength="1" x1="-57.2" y1="-24.0" x2="-57.2" y2="24.0"/><line class="road-fill" pathLength="1" stroke="var(--brick)" x1="-57.2" y1="-24.0" x2="-57.2" y2="24.0"/></g>
+<g style="--i:3"><line class="road-edge" pathLength="1" x1="57.2" y1="-24.0" x2="57.2" y2="24.0"/><line class="road-fill" pathLength="1" stroke="var(--sea)" x1="57.2" y1="-24.0" x2="57.2" y2="24.0"/></g>
+<g style="--i:4"><line class="road-edge" pathLength="1" x1="-49.4" y1="37.5" x2="-7.8" y2="61.5"/><line class="road-fill" pathLength="1" stroke="var(--brick)" x1="-49.4" y1="37.5" x2="-7.8" y2="61.5"/></g>
+<g style="--i:5"><line class="road-edge" pathLength="1" x1="7.8" y1="61.5" x2="49.4" y2="37.5"/><line class="road-fill" pathLength="1" stroke="var(--sea)" x1="7.8" y1="61.5" x2="49.4" y2="37.5"/></g>
+<path class="house" fill="var(--brick)" transform="translate(0.0 -66.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
+<path class="house" fill="var(--sea)" transform="translate(-57.2 -33.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
+<path class="house" fill="var(--brick)" transform="translate(57.2 -33.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
+<path class="house" fill="var(--sea)" transform="translate(-57.2 33.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
+<path class="house" fill="var(--brick)" transform="translate(57.2 33.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
+<path class="house" fill="var(--sea)" transform="translate(0.0 66.0)" d="M0,-10 L9,-2 L9,8 L-9,8 L-9,-2 Z"/>
       </g></svg>
     </div>
     <ul class="tokens" aria-label="Involvements by the numbers">
       <li><a href="#inv-nec"><span class="token hot">10,000+</span><span class="cap">competitors in the National Economics Challenge</span></a></li>
       <li><a href="#inv-pyfl"><span class="token">3,500+</span><span class="cap">youth reached by Project YouthFinLit</span></a></li>
       <li><a href="#inv-nhs"><span class="token">650+</span><span class="cap">members in my NHS chapter</span></a></li>
-      <li><a href="#inv-nhs"><span class="token hot">70,000</span><span class="cap">bags packed for Blessings in a Backpack</span></a></li>
-      <li><a href="#inv-arc"><span class="token">50+</span><span class="cap">regional planners I worked with at ARC</span></a></li>
+      <li><a href="#inv-nhs"><span class="token hot">100,000+</span><span class="cap">bags packed each year for Blessings in a Backpack</span></a></li>
+      <li><a href="#inv-arc"><span class="token">250+</span><span class="cap">regional planners using my ARC rent and investment models</span></a></li>
     </ul>
   </section>
 
@@ -420,7 +432,7 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
         </div>
         <div class="stack">
           <h4>Away from the screen</h4>
-          <p>Hiking, backpacking, and national parks are how I spend time off. I also run: four years of varsity track and field (long distance) and three years of varsity cross country. After a long career, I would like to work as a National Park Ranger.</p>
+          <p>Hiking, backpacking, and national parks are how I spend time off. I also run: four years of varsity track and cross country, and I was Senior Captain. After a long career, I would like to work as a National Park Ranger.</p>
         </div>
       </div>
     </div>
@@ -447,7 +459,7 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
         <div class="blk">
           <h4>Data and methods</h4>
           <p>The paper combines public housing data, interviews with local officials and housing organizations, and case studies of three cities that fought displacement with different tools: Burlington, Vermont (community land trusts), Washington, D.C. (tenant purchase rights), and Minneapolis (zoning reform).</p>
-          <p>My first phase's files were lost, so in fall 2026 I rebuilt the analysis from the public datasets below, covering the 11-county region of the Atlanta Regional Commission (ARC), with a closer look at Forsyth County. The plan is to map each measure by census tract, find tracts where several pressures overlap, and test them against ARC's record of which tracts changed between 2000 and 2019.</p>
+          <p>An earlier phase of the research combined eleven public datasets across six counties. The current toolkit uses nine public housing and income indicators for the 11-county region of the Atlanta Regional Commission (ARC), with a closer look at Forsyth County, and turns them into 7 early-warning signals for each county. I presented the findings to Forsyth County Commissioner Alfred John.</p>
           <p>Data: American Community Survey measures (home values, rents, rent burden, renter share, income), ARC permit, eviction, transit, and neighborhood-change data, and ARC household forecasts to 2035.</p>
         </div>
 
@@ -483,7 +495,7 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
             </svg>
             <figcaption>Drawn to scale from Atlanta Civic Circle (2022). Dark blue is completed units, grey is units under construction or in development.</figcaption>
           </figure>
-          <p class="callout">The county-level results from my first phase were lost, so the paper reports the rebuilt framework. Forecasts are forecasts, and the BeltLine research shows an association with price increases, not every cause.</p>
+          <p class="callout">Forecasts are forecasts, and the BeltLine research shows an association with price increases, not every cause.</p>
         </div>
 
         <div class="blk">
@@ -516,7 +528,7 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
       </div>
       <aside class="note" aria-label="Project details">
         <dl>
-          <div><dt>Status</dt><dd>Independent research, ongoing, advised by economics faculty at Cornell, NYU, and Georgia State</dd></div>
+          <div><dt>Status</dt><dd>Research Assistant at Cornell Dyson and NYU Wagner, advised by economics faculty at Cornell, NYU, and Georgia State; earned an NYU Furman Center pilot</dd></div>
           <div><dt>Paper</dt><dd>21 pages, September 2026</dd></div>
           <div><dt>Region</dt><dd>ARC's 11-county Atlanta region, with a closer look at Forsyth County</dd></div>
           <div><dt>Thanks</dt><dd>Forsyth County Commissioner Alfred John, HouseATL, Atlanta Land Trust, Initiative for Affordable Housing, Affordable Housing Solutions, and Star-C. Faculty in the economics departments at Cornell, NYU, and Georgia State.</dd></div>
@@ -552,7 +564,7 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
           <h4>The toolkit (live website)</h4>
           <ul class="plain">
             <li>Covers Atlanta's 11-county region</li>
-            <li>Maps 14 housing and economic indicators</li>
+            <li>Turns nine public housing and income indicators into 7 early-warning signals for 11 Atlanta-area counties</li>
             <li>Flags early signs of displacement risk</li>
             <li>Compares long-term trends and projected growth</li>
             <li>Lets residents report neighborhood changes without names or personal information</li>
@@ -581,7 +593,7 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
 
   <section class="sec" id="details">
     <div class="sec-head">
-      <h2>Details</h2>
+      <h2>Involvements in detail</h2>
       <p>Competitions, public service, and leadership.</p>
     </div>
 
@@ -590,7 +602,7 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
       <div class="text">
         <p class="label">Economics competition</p>
         <h3>United States National Economics Team</h3>
-        <p>In 2026 my team won the National Economics Challenge Adam Smith Division. I co-captained the four-person team, which finished first among more than 10,000 competitors. In 2025 we took Global First Place at the World Economics Cup. Our team has also won multiple Georgia state titles, including the 2026 Personal Finance Challenge. The win led to an invitation to represent the U.S. at the Future Economics Leadership Summit Asia in Hong Kong.</p>
+        <p>In 2026 my four-person team won the National Economics Challenge Adam Smith Division, finishing first among more than 10,000 competitors. I served as vice-captain in grades 10 and 11 and captain in grade 12. That win led to my selection as 1 of 4 U.S. delegates to the Future Economic Leaders Summit in Hong Kong, where I presented and won a $5K research scholarship. I won World Economics Cup gold twice, including Global First Place in 2025: team gold (1st of 428) and individual gold (top 1% of 2,502). Our team has also won multiple Georgia state titles, including the 2026 Personal Finance Challenge.</p>
       </div>
       <div class="pics two">
         <figure>
@@ -621,11 +633,38 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
       </div>
     </div>
 
+    <div class="entry wide" id="inv-jec">
+      <div class="text">
+        <p class="label">Leadership and programs</p>
+        <h3>Economics and Finance Leadership</h3>
+        <p>I am Atlanta President and Global Council Chair of the Junior Economics Club, the largest chapter in its global network. I grew it to 2K+ members, secured $100K+ from Invesco and Zelle, and led the Global Investment Team that built the JEC Investing app and published 12+ international economics papers.</p>
+        <p>I am also a Morgan Stanley Finance Academy Scholar, 1 of 150 in the national cohort, and a U.S. delegate to the World Economic Forum in Switzerland, collaborating on research.</p>
+      </div>
+      <div class="pics two">
+        <figure>
+          <img src="assets/msfa-acceptance.jpg" width="451" height="277" loading="lazy" alt="Morgan Stanley Finance Academy congratulations email telling Ishaan he was selected for the 2026-2027 program">
+          <figcaption>Selected for the 2026&ndash;2027 Morgan Stanley Finance Academy.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/econ-club-group.jpg" width="1150" height="595" loading="lazy" alt="Members of the Junior Economic Club of Atlanta in business attire posing with a man in a plaid blazer in an office, with the club crest in the corner">
+          <figcaption>Junior Economic Club of Atlanta members at a workshop with Equifax&rsquo;s CFO.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/econ-club-invesco.jpg" width="1169" height="844" loading="lazy" alt="Large group of Junior Economic Club of Atlanta members in business attire with name badges in front of the Invesco sign in a glass lobby">
+          <figcaption>Junior Economic Club of Atlanta members on a tour of Invesco.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/econ-club-team.jpg" width="1150" height="781" loading="lazy" alt="Six students in blazers and button-down shirts standing together in front of a red staircase">
+          <figcaption>Junior Economic Club of Atlanta venture workshop at Atlanta Tech Square.</figcaption>
+        </figure>
+      </div>
+    </div>
+
     <div class="entry wide" id="inv-cap">
       <div class="text">
         <p class="label">Civil Air Patrol</p>
         <h3>Georgia Wing Cadet Competition Captain</h3>
-        <p>I led my team in Cadet Competition (honor guard, color guard, and drill) to the Georgia Wing state championship and 1st place in the Southeast Region. I completed the NCO leadership track and Encampment, a weeklong summer leadership training.</p>
+        <p>I led a team of 6 in Cadet Competition (honor guard, color guard, and drill) to the Georgia Wing state championship, two Southeast Region titles, and Georgia&rsquo;s first Nationals. I earned the Earhart Award (top 3% of cadets), serve as Southeast Region Cadet Advisory Council representative, and was selected as 1 of 20 cadets for the Civil Air Patrol Civic Leadership Academy in Washington, D.C. I completed the NCO leadership track and Encampment, a weeklong summer leadership training.</p>
       </div>
       <div class="pics">
         <figure>
@@ -655,7 +694,7 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
       <div class="text">
         <p class="label">Regional planning</p>
         <h3>Atlanta Regional Commission</h3>
-        <p>I interned at the Atlanta Regional Commission, where I worked with 50+ regional planners across 11 counties and 75 cities to test housing investments for low-income renters, and I presented at ARC Board meetings. I frame my work around how transportation, infrastructure, and development decisions shape neighborhoods and housing.</p>
+        <p>I interned at the Atlanta Regional Commission as an Economic Development Intern and Housing Policy Fellow, co-developing $100M+/yr housing and investment plans for 5.3M residents. I built rent and investment models used by 250+ regional planners across 11 counties and 75 cities and by 3K renters, co-authored 8 zoning, tenant, and tax reforms adopted by City Council and Mayor Dickens, and presented at ARC Board meetings. I frame my work around how transportation, infrastructure, and development decisions shape neighborhoods and housing.</p>
       </div>
     </div>
 
@@ -673,7 +712,7 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
       <div class="text">
         <p class="label">Scouting</p>
         <h3>Eagle Scout and Senior Patrol Leader</h3>
-        <p>I have been in Scouting for about eight years, since Cub Scouts, and earned the rank of Eagle Scout. I have staffed the National Youth Leadership Training (NYLT) three times and was selected as Youth Course Lead for the state. As Senior Patrol Leader of my troop, I brought back Scout Sunday, a service day at the church that hosts our troop, and raised $1,500. I earned the Vigil Honor in the Order of the Arrow, Scouting&rsquo;s national honor society, and I now serve as Junior Assistant Scoutmaster.</p>
+        <p>I have been in Scouting for about eight years, since Cub Scouts, and earned the rank of Eagle Scout. I have staffed the National Youth Leadership Training (NYLT) three times and was selected as Youth Course Lead for the state. As Senior Patrol Leader of my troop, I brought back Scout Sunday, a service day at the church that hosts our troop, and raised $1,500. I earned the Vigil Honor in the Order of the Arrow, Scouting&rsquo;s national honor society, and I now serve as Junior Assistant Scoutmaster. I was 1 of 2 in Georgia to lead NYLT, managing 30 staff and ~$15K in funds and teaching 1,500 Scouts to lead by serving. I also built a food pantry for 127 families with HouseATL.</p>
       </div>
     </div>
 
@@ -721,7 +760,7 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
       <div class="text">
         <p class="label">School leadership</p>
         <h3>National Honor Society</h3>
-        <p>I am president of a chapter with 650+ members. I founded a Student Advisory Council that meets monthly with the presidents of 15 major clubs to coordinate service, and launched Service Accelerator to simplify partnerships between clubs. As president I also lead the Blessings in a Backpack club, which reached 600+ children and packed 70,000 bags. The national organization recognized it as its largest chapter.</p>
+        <p>I am president of a chapter with 650+ members. I founded a Student Advisory Council that meets monthly with the presidents of 15 major clubs to coordinate service, and launched Service Accelerator to simplify partnerships between clubs. As president I also lead the Blessings in a Backpack club, which packs 100,000+ bags and 200,000+ food items a year, with routes to 43 more schools. The national organization recognized it as its largest chapter. NHS also raised $43K and 8,500+ items for Georgia families in need.</p>
       </div>
     </div>
   </section>
@@ -740,6 +779,10 @@ footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; hei
       <li>
         <span class="src">YouTube</span>
         <a href="https://www.youtube.com/watch?v=SoHjwFrQzqE" target="_blank" rel="noopener">World Economics Cup winning case study video</a>
+      </li>
+      <li>
+        <span class="src">FOX 5 Atlanta</span>
+        <a href="https://www.fox5atlanta.com/video/fmc-llp32m8qmfmr1zqx" target="_blank" rel="noopener">Lambert students compete in National Economics Quiz Bowl</a>
       </li>
       <li>
         <span class="src">Sawnee EMC</span>
